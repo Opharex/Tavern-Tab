@@ -298,8 +298,8 @@ const radius=()=>(32+13*lv('wide'))*(hm()=='anvil'?2.1:hm()=='axe'?1.15:1);
 let age=0;
 const secsLeft=()=>{const k=1+age/20;return Math.max(0,2*lv('early')-age)+20*(Math.sqrt(k*k+stam/(10*drain()))-k)};
 const drain=()=>1.1*(1-.07*lv('breath'));
-const count=()=>5+2*lv('table')+(night('happy')?3:0);
-const delivery=()=>(3-.32*lv('cart'))*(night('happy')?.65:1);
+const count=()=>7+2*lv('table')+(night('happy')?3:0);
+const delivery=()=>(2.3-0.245*lv('cart'))*(night('happy')?.65:1);
 // [key,name,hp,gold,size,lifetime gold needed]
 const TIERS=[['oak','Oak Keg',2,2,27,0],['ale','Ale Cask',9,5,28,260],['wine','Wine Barrel',30,11,29,3600],['mead','Honey Mead Cask',62,19,30,26000],['rye','Royal Whiskey',120,32,31,150000],['dwarf','Dwarven Stout',235,58,33,520000]];
 const kegGold=()=>S.kt??(S.kt=S.total);
@@ -955,7 +955,7 @@ function restock(){
  if(lv('catch_')&&catches<4*lv('catch_')){catches++;stam=Math.min(maxStam(),stam+1);sfx('cheers');addFx('ring',tx,ty,{r:80,c:'#8fe27a',dur:.6})}
  spawn(false);const j=jars[jars.length-1];if(!j)return;
  if(Math.hypot(j.x-tx,j.y-ty)<radius()+j.r+30){j.x=tx<W/2?W-j.r-10:j.r+10;j.y=ty<H/2?H-j.r-10:j.r+10}
- j.wob=1;j.val=Math.max(1,Math.round(j.val*.3));addFx('ring',j.x,j.y,{r:j.r*1.8,c:'#ffe9b0',dur:.35});addFx('dust',j.x,j.y,{r:j.r*1.3,dur:.4})
+ j.wob=1;addFx('ring',j.x,j.y,{r:j.r*1.8,c:'#ffe9b0',dur:.35});addFx('dust',j.x,j.y,{r:j.r*1.3,dur:.4})
 }
 // ---------- tonight's special: offered the night after a bill is paid ----------
 const SPECIALS={frenzy:['🔥','Frenzy Night','Hits fill a meter. When full, your hammer goes wild for 5 seconds.'],
