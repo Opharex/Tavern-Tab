@@ -301,7 +301,7 @@ const drain=()=>1.1*(1-.07*lv('breath'));
 const count=()=>5+2*lv('table')+(night('happy')?3:0);
 const delivery=()=>(3-.32*lv('cart'))*(night('happy')?.65:1);
 // [key,name,hp,gold,size,lifetime gold needed]
-const TIERS=[['oak','Oak Keg',2,2,27,0],['ale','Ale Cask',6,5,28,260],['wine','Wine Barrel',22,11,29,3600],['mead','Honey Mead Cask',46,19,30,26000],['rye','Royal Whiskey',92,32,31,150000],['dwarf','Dwarven Stout',185,58,33,520000]];
+const TIERS=[['oak','Oak Keg',2,2,27,0],['ale','Ale Cask',9,5,28,260],['wine','Wine Barrel',30,11,29,3600],['mead','Honey Mead Cask',62,19,30,26000],['rye','Royal Whiskey',120,32,31,150000],['dwarf','Dwarven Stout',235,58,33,520000]];
 const kegGold=()=>S.kt??(S.kt=S.total);
 const unlocked=()=>TIERS.filter(t=>kegGold()>=t[5]);
 // a perk or relic built around a keg brings that keg in early
@@ -313,7 +313,7 @@ const SPECIAL=[['cider','Cider Sprinter',750,0.055,1.2,1.69,23,2.3],['champ','Ch
 const GATE={gold:90,powder:1700};
 const UNLOCKS=[...TIERS.map(t=>[t[0],t[1],t[5]]),...SPECIAL.map(t=>[t[0],t[1],t[2]]),['gold','Golden Keg',GATE.gold],['powder','Powder Keg',GATE.powder]].sort((a,b)=>a[2]-b[2]);
 let winds=0,clock=0,windAt=0,banner=0;
-const RENT=[18,43,92,270,600,1450,3900,12500,48000,225000,760000,2500000];
+const RENT=[35,100,230,700,1600,3800,10000,30000,105000,440000,1450000,4700000];
 const cut_=()=>(1-0.05*pk('tongue'))*(1-.03*lv('haggle'))*(R('contract')?1.15:1)*(1-trophy('bill')-.03*fr('ivy'));
 const tab=n=>RENT[n-1]||Math.round(RENT[11]*.6*Math.pow(1.4,n-13)*Math.pow(1.06,(n-13)*(n-12)/2));
 const toughness=()=>Math.pow(T.tough,Math.max(0,S.bill-3));
