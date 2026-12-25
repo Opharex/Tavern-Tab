@@ -313,7 +313,7 @@ const SPECIAL=[['cider','Cider Sprinter',750,0.055,1.2,1.69,23,2.3],['champ','Ch
 const GATE={gold:90,powder:1700};
 const UNLOCKS=[...TIERS.map(t=>[t[0],t[1],t[5]]),...SPECIAL.map(t=>[t[0],t[1],t[2]]),['gold','Golden Keg',GATE.gold],['powder','Powder Keg',GATE.powder]].sort((a,b)=>a[2]-b[2]);
 let winds=0,clock=0,windAt=0,banner=0;
-const RENT=[35,100,230,700,1600,3800,10000,30000,105000,440000,1450000,4700000];
+const RENT=[25,62,140,420,900,2100,5600,17500,64000,280000,930000,3000000];
 const cut_=()=>(1-0.05*pk('tongue'))*(1-.03*lv('haggle'))*(R('contract')?1.15:1)*(1-trophy('bill')-.03*fr('ivy'));
 const tab=n=>RENT[n-1]||Math.round(RENT[11]*.6*Math.pow(1.4,n-13)*Math.pow(1.06,(n-13)*(n-12)/2));
 const toughness=()=>Math.pow(T.tough,Math.max(0,S.bill-3));
